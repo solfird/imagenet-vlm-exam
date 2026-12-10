@@ -1,0 +1,2 @@
+{"model": "resnext101_32x8d", "images": 4968, "seconds": 4.8, "images_per_s": 1029.4}
+{"model": "eva02_large_448", "images": 4968, "seconds": 88.6, "images_per_s": 56.1}
