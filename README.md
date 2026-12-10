@@ -77,7 +77,7 @@ uv run --no-project --with numpy --with pytest pytest -q tests
 | Path | Content |
 |---|---|
 | [`PROTOCOL.md`](PROTOCOL.md) | The study plan as written before the runs, with dated amendments |
-| [`results/`](results) | One JSON line per image and model: image path, label, the model's answer, the class it maps to; [`numbers.json`](results/numbers.json) holds every number of the post |
+| [`results/`](results) | One JSON line per image and model: image path, label, the model's answer, the class it maps to; [`numbers.json`](results/numbers.json) holds every number of the post; [`Inkling-2-Mini.no-reasoning-parser.jsonl`](results/Inkling-2-Mini.no-reasoning-parser.jsonl) is the first Inkling-2-Mini run, with the list applied from the first token, kept as a record and not scored |
 | [`results-thinking/`](results-thinking) | The thinking on and off runs (raw output included), the run logs, the CNN timings, [`thinking_numbers.json`](results-thinking/thinking_numbers.json) |
 | [`scripts/`](scripts) | Evaluation (`eval_cnn.py`, `eval_vlm.py`, `parse.py`), run scripts (`*.sh`), the number scripts (`post_numbers.py`, `thinking_numbers.py`) |
 | [`tests/`](tests) | Tests of the answer parser and of the number code |
