@@ -1,13 +1,13 @@
 cff-version: 1.2.0
 message: "If you use these results, please cite them as below."
 type: dataset
-title: "The ImageNet exam, ten years on: open vision-language models against the 2016 classifiers"
+title: "Open VLMs take the ImageNet exam: a 2016 network still wins"
 authors:
   - family-names: Simon
     given-names: Julien
     orcid: "https://orcid.org/0009-0006-6966-4923"
     affiliation: Solfird AI
-date-released: 2026-12-11
+date-released: 2026-12-21
 version: "1.0"
 license: CC-BY-4.0
 repository-code: "https://github.com/solfird/imagenet-vlm-exam"
