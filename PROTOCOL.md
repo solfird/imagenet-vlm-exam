@@ -164,3 +164,29 @@ outputs were bare names of about 5 tokens with no `<|channel>` marker, gate fail
 the structured-output reasoner is built without the request's `chat_template_kwargs`, so Gemma 4's parser assumes
 thinking off and applies the name lock from the first token (Qwen4 was not affected: its prompt opens the thinking
 block). Fix: `scripts/gemma4_thinking_parser.py`, Gemma 4's own parser with `enable_thinking` forced on. Same gate.
+
+## Amendment 2026-12-21: Inception-BN added as a classifier row
+
+**Why.** The post said the author's 2017 Raspberry Pi robot ran Inception-v3. Its code (juliensimon/johnnypi,
+`part5/pi/downloadInception.sh`) fetched MXNet's model-zoo Inception-BN, `Inception-BN-0126.params`. That network is
+scored here so the post can state its real number. Seen at the time: every result of the study (numbers.json,
+thinking_numbers.json). Nothing else changes: same 60,000 images, same labels, same scoring code.
+
+**Weights.** `https://apache-mxnet.s3.amazonaws.com/models/imagenet/inception-bn/Inception-BN-0126.params`,
+45,284,780 bytes, sha256 `c721955eca3cd84f08fe8d76a7fc4388e9d4ef5e2cd3d07ec39f27130f3972a1`; symbol sha256
+`f4bc0b1b23448b61a07520f176ce14c8a769418f2fb680498aa0010082569169`; synset.txt sha256
+`acf75ef0abe89694b19056e0796401068b459c457baa30335f240c7692857355`. Same bytes in the gallery tarball
+`mxnet/models/imagenet/inception-bn.tar.gz` (md5 matches its published `.md5`).
+
+**Run.** MXNet 1.6.0 itself (x86_64 wheel under Rosetta, CPU), `scripts/eval_inception_bn.py`. Preprocessing as MXNet
+documents for scoring (example/image-classification: `im2rec.py --resize 256 --quality 90`, ImageRecordIter center
+crop 224, RGB, mean 123.68,116.779,103.939, no scale), `scripts/inception_bn_lib.py`.
+
+**Gate (invariant 6, adapted).** Top-1 on all 50,000 validation images within 0.3 points of MXNet's published
+0.7245 (example/image-classification/README.md, "Single Center Crop Accuracy"); torchvision publishes no number for
+this weight.
+
+**Numbers.** `scripts/inception_bn_numbers.py` runs post_numbers.main with the extra row in a scratch copy and writes
+`results/inception_bn_numbers.json`; `results/numbers.json` is not rewritten. Inception-BN is flagged as a
+challenge-era (2015) architecture; it does not change the best 2015-2016 CNN. Adding it moves the ImageNetV2 trend line
+(fitted on all classifiers), so that line's figures exist in two versions and the post must say which it quotes.
