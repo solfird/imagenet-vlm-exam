@@ -7,8 +7,8 @@
 
 Solfird AI · December 2026 · Julien Simon
 
-Data, scripts and per-image answers behind the Solfird AI blog post on the same exam.
-<!-- POST LINK: add the post URL here on the day it is published, not before. -->
+Data, scripts and per-image answers behind the Solfird AI blog post on the same exam:
+[Open VLMs Take the ImageNet Exam: A 2016 Network Still Wins](https://solfird.ai/blog/open-vlms-imagenet-google-gemma-4/).
 
 ## The result
 

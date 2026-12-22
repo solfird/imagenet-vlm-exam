@@ -7,7 +7,7 @@ authors:
     given-names: Julien
     orcid: "https://orcid.org/0009-0006-6966-4923"
     affiliation: Solfird AI
-date-released: 2026-12-21
+date-released: 2026-12-22
 version: "1.0"
 license: CC-BY-4.0
 repository-code: "https://github.com/solfird/imagenet-vlm-exam"
